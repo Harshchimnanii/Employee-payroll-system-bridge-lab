@@ -1,0 +1,18 @@
+{
+  "name": "employee-payroll-system",
+  "version": "1.0.0",
+  "description": "A Node.js, Express, and EJS web application to manage employee records and calculate monthly payroll.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^4.0.1",
+    "express": "^5.2.1"
+  }
+}
