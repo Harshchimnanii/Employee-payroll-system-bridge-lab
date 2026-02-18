@@ -2,13 +2,19 @@
   {
     "id": 1708051200000,
     "name": "John Doe",
+    "gender": "Male",
     "department": "HR",
-    "salary": 5000
+    "salary": 5000,
+    "startDate": "2022-01-01",
+    "profileImg": "/profile1.jpg"
   },
   {
-    "id": 1771221414272,
-    "name": "Yash singh",
-    "department": "Bridge lab",
-    "salary": 200
+    "id": 1708051200001,
+    "name": "Jane Smith",
+    "gender": "Female",
+    "department": "Finance",
+    "salary": 12000,
+    "startDate": "2021-06-15",
+    "profileImg": "/profile2.jpg"
   }
 ]

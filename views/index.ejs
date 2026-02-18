@@ -2,36 +2,134 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Employee Payroll Dashboard</title>
+  <title>Employee Dashboard</title>
   <link rel="stylesheet" href="/style.css">
+  <style>
+    .dashboard-cards {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.2rem 0 1.2rem 0;
+    }
+    .card {
+      background: #e0e0e0;
+      color: #222;
+      border-radius: 10px;
+      padding: 0.7rem 1.2rem;
+      min-width: 120px;
+      text-align: center;
+      box-shadow: 0 1px 4px #bbb;
+    }
+    .card-title { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .card-value { font-size: 1.2rem; font-weight: bold; }
+    .employee-table {
+      width: 90%;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px #ccc;
+    }
+    .employee-table th {
+      background: #1abc47;
+      color: #fff;
+      text-align: center;
+    }
+    .employee-table td, .employee-table th {
+      text-align: center;
+      vertical-align: middle;
+    }
+    .profile-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #eee;
+    }
+    .action-btn {
+      padding: 0.4rem 1rem;
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      margin: 0 0.2rem;
+      cursor: pointer;
+    }
+    .edit-btn { background: #2196f3; }
+    .delete-btn { background: #e53935; }
+    .add-btn {
+      background: #1abc47;
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      float: right;
+      margin: 1.5rem 2.5rem 0 0;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: #148c36; }
+  </style>
 </head>
 <body>
-  <h1 style="text-align:center;">Employee Payroll Dashboard</h1>
-  <div style="text-align:center; margin-bottom:1rem;">
-    <a href="/add"><button>Add Employee</button></a>
+  <h2 style="margin:2rem 0 0 2rem;">Employee Details</h2>
+  <div style="display:flex;justify-content:flex-end;margin:0 2.5rem 1.2rem 0;gap:1rem;">
+    <input type="text" placeholder="" style="padding:0.5rem 1rem;border-radius:5px;border:1px solid #ccc;width:2.5rem;opacity:0.7;" disabled>
+    <a href="/add"><button class="add-btn" style="background:#4caf50;min-width:120px;">+ Add User</button></a>
   </div>
-  <table>
+  <div class="dashboard-cards" style="justify-content:flex-start;margin-left:2.5rem;">
+    <div class="card">
+      <div class="card-title"><span style='font-size:1.3em;margin-right:0.3em;'>&#128101;</span> TOTAL EMPLOYEES</div>
+      <div class="card-value"><%= employees.length %></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span style='font-size:1.3em;margin-right:0.3em;'>&#127970;</span> DEPARTMENTS</div>
+      <div class="card-value"><%= [...new Set(employees.map(e => e.department))].length %></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span style='font-size:1.3em;margin-right:0.3em;'>&#128176;</span> TOTAL BASIC SALARY</div>
+      <div class="card-value">₹<%= employees.reduce((sum, e) => sum + Number(e.salary), 0).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}) %></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span style='font-size:1.3em;margin-right:0.3em;'>&#128179;</span> TOTAL TAX (12%)</div>
+      <div class="card-value">₹<%= employees.reduce((sum, e) => sum + Number(e.salary)*0.12, 0).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}) %></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span style='font-size:1.3em;margin-right:0.3em;'>&#128184;</span> TOTAL NET SALARY</div>
+      <div class="card-value">₹<%= employees.reduce((sum, e) => sum + (Number(e.salary) - Number(e.salary)*0.12), 0).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}) %></div>
+    </div>
+  </div>
+  <div style="margin-left:2.5rem;margin-top:0.5rem;">
+    <div class="card" style="display:inline-block;background:#f5f5f5;min-width:180px;box-shadow:none;">
+      <div class="card-title" style="color:#222;"><span style='font-size:1.3em;margin-right:0.3em;'>&#128200;</span> AVERAGE SALARY</div>
+      <div class="card-value" style="color:#222;">₹<%= employees.length ? (employees.reduce((sum, e) => sum + Number(e.salary), 0) / employees.length).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}) : '0.00' %></div>
+    </div>
+  </div>
+  <table class="employee-table" style="margin-top:1.5rem;">
     <thead>
-      <tr>
+      <tr style="background:#42495a; color:#fff;">
         <th>Name</th>
+        <th>Gender</th>
         <th>Department</th>
-        <th>Basic Salary</th>
-        <th>Tax (12%)</th>
-        <th>Net Salary</th>
+        <th>Salary</th>
+        <th>Start Date</th>
         <th>Actions</th>
       </tr>
     </thead>
     <tbody>
       <% employees.forEach(emp => { %>
         <tr>
-          <td><%= emp.name %></td>
-          <td><%= emp.department %></td>
-          <td><%= emp.salary %></td>
-          <td><%= (emp.salary * 0.12).toFixed(2) %></td>
-          <td><%= (emp.salary - emp.salary * 0.12).toFixed(2) %></td>
           <td>
-            <a href="/edit/<%= emp.id %>">Edit</a> |
-            <a href="/delete/<%= emp.id %>" onclick="return confirm('Delete this employee?');">Delete</a>
+            <div style="display:flex;align-items:center;gap:0.7em;">
+              <span style="display:inline-block;width:32px;height:32px;background:#e0e0e0;border-radius:50%;margin-right:0.5em;"><% if (emp.profileImg) { %><img src="<%= emp.profileImg %>" style="width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:middle;" alt="Profile"><% } else { %><img src="/default-profile.png" style="width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:middle;" alt="Profile"><% } %></span>
+              <span><%= emp.name %></span>
+            </div>
+          </td>
+          <td><%= emp.gender || '-' %></td>
+          <td><span style="background:#e0f7fa;color:#00796b;padding:0.2em 0.8em;border-radius:12px;font-size:0.95em;"> <%= emp.department %> </span></td>
+          <td>₹<%= Number(emp.salary).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}) %></td>
+          <td><%= emp.startDate || '-' %></td>
+          <td>
+            <a href="/edit/<%= emp.id %>" title="Edit"><button class="action-btn edit-btn" style="background:#e8f5e9;color:#222;padding:0.4rem 0.7rem;"><span style="font-size:1.1em;">&#9998;</span></button></a>
+            <a href="/delete/<%= emp.id %>" onclick="return confirm('Delete this employee?');" title="Delete"><button class="action-btn delete-btn" style="background:#ffebee;color:#222;padding:0.4rem 0.7rem;"><span style="font-size:1.1em;">&#128465;</span></button></a>
           </td>
         </tr>
       <% }) %>

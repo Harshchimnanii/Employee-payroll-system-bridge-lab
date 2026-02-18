@@ -22,16 +22,19 @@ app.get('/add', (req, res) => {
 
 // Add Employee POST
 app.post('/add', async (req, res) => {
-  const { name, department, salary } = req.body;
-  if (!name.trim() || !department.trim() || isNaN(salary) || Number(salary) <= 0) {
+  const { name, gender, department, salary, startDate, profileImg } = req.body;
+  if (!name.trim() || !gender || !department.trim() || isNaN(salary) || Number(salary) <= 0 || !startDate || !profileImg) {
     return res.redirect('/add');
   }
   const employees = await fileHandler.read();
   const newEmployee = {
     id: Date.now(),
     name: name.trim(),
+    gender,
     department: department.trim(),
-    salary: Number(salary)
+    salary: Number(salary),
+    startDate,
+    profileImg: profileImg
   };
   employees.push(newEmployee);
   await fileHandler.write(employees);
@@ -48,8 +51,8 @@ app.get('/edit/:id', async (req, res) => {
 
 // Edit Employee POST
 app.post('/edit/:id', async (req, res) => {
-  const { name, department, salary } = req.body;
-  if (!name.trim() || !department.trim() || isNaN(salary) || Number(salary) <= 0) {
+  const { name, gender, department, salary, startDate, profileImg } = req.body;
+  if (!name.trim() || !gender || !department.trim() || isNaN(salary) || Number(salary) <= 0 || !startDate || !profileImg) {
     return res.redirect(`/edit/${req.params.id}`);
   }
   const employees = await fileHandler.read();
@@ -58,8 +61,11 @@ app.post('/edit/:id', async (req, res) => {
   employees[idx] = {
     ...employees[idx],
     name: name.trim(),
+    gender,
     department: department.trim(),
-    salary: Number(salary)
+    salary: Number(salary),
+    startDate,
+    profileImg: profileImg
   };
   await fileHandler.write(employees);
   res.redirect('/');

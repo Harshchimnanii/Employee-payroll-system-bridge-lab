@@ -4,20 +4,92 @@
   <meta charset="UTF-8">
   <title>Edit Employee</title>
   <link rel="stylesheet" href="/style.css">
+  <style>
+    .profile-select {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .profile-option {
+      border: 2px solid transparent;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: border 0.2s;
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+    }
+    .profile-option.selected {
+      border: 2px solid #1abc47;
+    }
+    .edit-form {
+      width: 350px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2.5rem 2rem 2rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #ccc;
+    }
+    .submit-btn {
+      background: #2196f3;
+      color: #fff;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      width: 100%;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: #1769aa; }
+  </style>
 </head>
 <body>
-  <h2 style="text-align:center;">Edit Employee</h2>
-  <form action="/edit/<%= employee.id %>" method="POST">
-    <label>Name:</label>
-    <input type="text" name="name" value="<%= employee.name %>" required>
-    <label>Department:</label>
-    <input type="text" name="department" value="<%= employee.department %>" required>
-    <label>Basic Salary:</label>
-    <input type="number" name="salary" min="1" value="<%= employee.salary %>" required>
-    <button type="submit">Update Employee</button>
+  <h2 style="text-align:center; margin-top:2rem;">Edit Employee</h2>
+  <form class="edit-form" action="/edit/<%= employee.id %>" method="POST" onsubmit="return selectProfileImg();">
+    <input type="text" name="name" value="<%= employee.name %>" placeholder="Enter Name" required>
+    <input type="text" name="department" value="<%= employee.department %>" placeholder="Enter Position" required>
+    <input type="number" name="salary" value="<%= employee.salary %>" placeholder="Enter Salary" min="1" required>
+    <div style="text-align:center; margin-bottom:0.5rem; font-weight:500;">Select Profile Image</div>
+    <div class="profile-select">
+      <img src="/profile1.jpg" class="profile-option" onclick="chooseProfile(this)" alt="Profile 1">
+      <img src="/profile2.jpg" class="profile-option" onclick="chooseProfile(this)" alt="Profile 2">
+      <img src="/profile3.jpg" class="profile-option" onclick="chooseProfile(this)" alt="Profile 3">
+      <img src="/profile4.jpg" class="profile-option" onclick="chooseProfile(this)" alt="Profile 4">
+    </div>
+    <input type="hidden" name="profileImg" id="profileImgInput">
+    <button type="submit" class="submit-btn">Update Employee</button>
   </form>
-  <div style="text-align:center;">
+  <div style="text-align:center; margin-top:1rem;">
     <a href="/">Back to Dashboard</a>
   </div>
+  <script>
+    let selectedProfile = '<%= employee.profileImg || '' %>';
+    function chooseProfile(img) {
+      document.querySelectorAll('.profile-option').forEach(el => el.classList.remove('selected'));
+      img.classList.add('selected');
+      selectedProfile = img.getAttribute('src');
+      document.getElementById('profileImgInput').value = selectedProfile;
+    }
+    function selectProfileImg() {
+      if (!selectedProfile) {
+        alert('Please select a profile image.');
+        return false;
+      }
+      return true;
+    }
+    // Preselect current profile image
+    window.onload = function() {
+      if (selectedProfile) {
+        document.querySelectorAll('.profile-option').forEach(img => {
+          if (img.getAttribute('src') === selectedProfile) {
+            img.classList.add('selected');
+            document.getElementById('profileImgInput').value = selectedProfile;
+          }
+        });
+      }
+    }
+  </script>
 </body>
 </html>

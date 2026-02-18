@@ -1,9 +1,87 @@
-body { font-family: Arial, sans-serif; background: #f4f4f4; }
-table { width: 80%; margin: 2rem auto; border-collapse: collapse; background: #fff; }
-th, td { padding: 0.75rem 1rem; border: 1px solid #ddd; text-align: left; }
-th { background: #0074D9; color: #fff; }
-tr:nth-child(even) { background: #f9f9f9; }
-form { width: 300px; margin: 2rem auto; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px #ccc; }
-input, select { width: 100%; padding: 0.5rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 4px; }
-button { background: #0074D9; color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; }
-button:hover { background: #005fa3; }
+body {
+	font-family: 'Segoe UI', Arial, sans-serif;
+	background: #f7f9fa;
+	color: #222;
+	margin: 0;
+}
+table {
+	width: 90%;
+	margin: 2rem auto;
+	border-collapse: collapse;
+	background: #fff;
+	box-shadow: 0 1px 4px #e0e0e0;
+	border-radius: 10px;
+	overflow: hidden;
+}
+th, td {
+	padding: 0.7rem 1rem;
+	border: none;
+	text-align: center;
+}
+th {
+	background: #42495a;
+	color: #fff;
+	font-weight: 500;
+	font-size: 1rem;
+}
+tr:nth-child(even) {
+	background: #f8f8f8;
+}
+form {
+	width: 350px;
+	margin: 2rem auto;
+	background: #fff;
+	padding: 2.2rem 2rem 2rem 2rem;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px #e0e0e0;
+}
+input, select {
+	width: 100%;
+	padding: 0.5rem;
+	margin-bottom: 1rem;
+	border: 1px solid #d1d5db;
+	border-radius: 4px;
+	background: #fafbfc;
+	color: #222;
+	font-size: 1rem;
+}
+button, .submit-btn {
+	background: #4caf50;
+	color: #fff;
+	border: none;
+	padding: 0.7rem 1.3rem;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 1rem;
+	transition: background 0.2s, color 0.2s;
+}
+button:hover, .submit-btn:hover {
+	background: #388e3c;
+	color: #fff;
+}
+.profile-select {
+	display: flex;
+	justify-content: center;
+	gap: 1.2rem;
+	margin: 1.2rem 0;
+}
+.profile-option {
+	border: 2px solid transparent;
+	border-radius: 50%;
+	cursor: pointer;
+	transition: border 0.2s;
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+}
+.profile-option.selected {
+	border: 2px solid #4caf50;
+}
+.add-form, .edit-form {
+	width: 350px;
+	margin: 2rem auto;
+	background: #fff;
+	padding: 2.2rem 2rem 2rem 2rem;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px #e0e0e0;
+}
